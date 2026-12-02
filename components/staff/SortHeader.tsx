@@ -22,10 +22,14 @@ export function SortHeader({
   align?: "left" | "right";
 }) {
   const active = currentSort === col;
+  const sortDirection = currentDir === "asc" ? "ascending" : "descending";
   const nextDir = active && currentDir === "asc" ? "desc" : "asc";
   const params = new URLSearchParams({ ...otherParams, sort: col, dir: nextDir });
   return (
-    <th className={`px-4 py-2 font-semibold ${align === "right" ? "text-right" : "text-left"}`}>
+    <th
+      aria-sort={active ? sortDirection : undefined}
+      className={`px-4 py-2 font-semibold ${align === "right" ? "text-right" : "text-left"}`}
+    >
       <Link
         href={`${basePath}?${params.toString()}`}
         className={`inline-flex items-center gap-1 hover:text-slate-900 ${active ? "text-slate-900" : ""}`}
