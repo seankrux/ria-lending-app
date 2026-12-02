@@ -33,8 +33,15 @@ All money is handled as **integer centavos** (no floating-point drift), and all 
 
 ### 1. Install
 
+Use Node.js 24 to match GitHub validation. Install dependencies from `package-lock.json`.
+
 ```bash
-npm install
+npm ci
+```
+
+Copy the environment template before setting up Supabase.
+
+```bash
 cp .env.example .env.local
 ```
 
@@ -54,11 +61,30 @@ cp .env.example .env.local
    openssl rand -base64 32   # CRON_SECRET
    ```
 
-### 3. Run
+### 3. Run the dev server
 
 ```bash
 npm run dev    # http://localhost:3000
-npm test       # interest engine + allocation test suite
+```
+
+### Run the offline tests
+
+After installing dependencies, run the interest, dates, and allocation tests from the repository root.
+
+```bash
+npm test
+```
+
+### Verify the Cloudflare build
+
+To reproduce the pull-request checks, configure the build environment described in [DEPLOYMENT.md](DEPLOYMENT.md) and run these commands from the repository root.
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build:cloudflare
+npm run verify:worker-pdf
 ```
 
 ## Deploying to Cloudflare
