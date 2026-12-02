@@ -61,9 +61,11 @@ export function defaultCalculatorState(): CalculatorState {
 
 export function stateToTerms(s: CalculatorState): LoanTerms | null {
   const principal = Math.round(parseFloat(s.principalPesos) * 100);
-  const termPeriods = parseInt(s.termPeriods, 10);
+  const paymentCount = s.termPeriods.trim();
+  if (!/^\d+(?:\.0+)?$/.test(paymentCount)) return null;
+  const termPeriods = Number(paymentCount);
   if (!Number.isFinite(principal) || principal <= 0) return null;
-  if (!Number.isFinite(termPeriods) || termPeriods <= 0) return null;
+  if (!Number.isSafeInteger(termPeriods) || termPeriods <= 0) return null;
   const processingFee = s.processingFeePesos
     ? Math.round(parseFloat(s.processingFeePesos) * 100)
     : 0;
