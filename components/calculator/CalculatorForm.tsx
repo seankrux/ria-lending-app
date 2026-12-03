@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { computeSchedule } from "@/lib/interest/engine";
 import { formatPeso } from "@/lib/interest/money";
 import type {
@@ -105,6 +105,7 @@ export function CalculatorForm({
   onResult?: (terms: LoanTerms | null, result: ScheduleResult | null) => void;
   showSchedule?: boolean;
 }) {
+  const id = useId();
   const [s, setS] = useState<CalculatorState>({ ...defaultCalculatorState(), ...initial });
 
   const { terms, result, error } = useMemo(() => {
@@ -135,8 +136,9 @@ export function CalculatorForm({
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <label className={labelCls}>Interest method</label>
+          <label className={labelCls} htmlFor={`${id}-method`}>Interest method</label>
           <select
+            id={`${id}-method`}
             className={inputCls}
             value={s.method}
             onChange={(e) => set({ method: e.target.value as InterestMethod })}
@@ -151,8 +153,9 @@ export function CalculatorForm({
         </div>
 
         <div>
-          <label className={labelCls}>Principal (₱)</label>
+          <label className={labelCls} htmlFor={`${id}-principal`}>Principal (₱)</label>
           <input
+            id={`${id}-principal`}
             type="number"
             min="1"
             step="any"
@@ -164,8 +167,9 @@ export function CalculatorForm({
 
         {s.method === "one_time_fixed" ? (
           <div>
-            <label className={labelCls}>Fixed interest amount (₱)</label>
+            <label className={labelCls} htmlFor={`${id}-fixed-interest`}>Fixed interest amount (₱)</label>
             <input
+              id={`${id}-fixed-interest`}
               type="number"
               min="0"
               step="any"
@@ -176,8 +180,9 @@ export function CalculatorForm({
           </div>
         ) : (
           <div>
-            <label className={labelCls}>{rateLabel}</label>
+            <label className={labelCls} htmlFor={`${id}-rate`}>{rateLabel}</label>
             <input
+              id={`${id}-rate`}
               type="number"
               min="0"
               step="any"
@@ -189,8 +194,9 @@ export function CalculatorForm({
         )}
 
         <div>
-          <label className={labelCls}>Payment frequency</label>
+          <label className={labelCls} htmlFor={`${id}-frequency`}>Payment frequency</label>
           <select
+            id={`${id}-frequency`}
             className={inputCls}
             value={s.frequency}
             onChange={(e) => set({ frequency: e.target.value as PaymentFrequency })}
@@ -204,8 +210,9 @@ export function CalculatorForm({
         </div>
 
         <div>
-          <label className={labelCls}>Number of payments</label>
+          <label className={labelCls} htmlFor={`${id}-payments`}>Number of payments</label>
           <input
+            id={`${id}-payments`}
             type="number"
             min="1"
             step="1"
@@ -216,8 +223,9 @@ export function CalculatorForm({
         </div>
 
         <div>
-          <label className={labelCls}>Release date</label>
+          <label className={labelCls} htmlFor={`${id}-release-date`}>Release date</label>
           <input
+            id={`${id}-release-date`}
             type="date"
             className={inputCls}
             value={s.releaseDate}
@@ -226,10 +234,11 @@ export function CalculatorForm({
         </div>
 
         <div>
-          <label className={labelCls}>
+          <label className={labelCls} htmlFor={`${id}-first-due-date`}>
             First due date <span className="normal-case text-slate-600">(optional)</span>
           </label>
           <input
+            id={`${id}-first-due-date`}
             type="date"
             className={inputCls}
             value={s.firstDueDate}
@@ -238,10 +247,11 @@ export function CalculatorForm({
         </div>
 
         <div>
-          <label className={labelCls}>
+          <label className={labelCls} htmlFor={`${id}-processing-fee`}>
             Processing fee (₱) <span className="normal-case text-slate-600">(deducted from release)</span>
           </label>
           <input
+            id={`${id}-processing-fee`}
             type="number"
             min="0"
             step="any"
