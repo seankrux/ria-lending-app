@@ -10,6 +10,12 @@ export default async function StaffLayout({ children }: { children: React.ReactN
 
   return (
     <div className="flex min-h-screen bg-slate-100">
+      <a
+        href="#staff-main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-emerald-950"
+      >
+        Skip to main content
+      </a>
       <aside className="hidden w-60 shrink-0 flex-col bg-emerald-950 text-white sm:flex">
         <div className="flex items-center gap-3 px-5 py-6">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-700 text-xl font-bold">
@@ -42,7 +48,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
             <SidebarNav compact showSettings={canSeeSettings} />
           </div>
         </div>
-        <main className="p-4 sm:p-8">
+        <main id="staff-main-content" tabIndex={-1} className="p-4 sm:p-8">
           {hasTempPassword && (
             <div className="mx-auto mb-6 max-w-5xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-base text-amber-900">
               You are still using a temporary password.{" "}
