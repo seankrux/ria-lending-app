@@ -6,6 +6,7 @@ export function ScheduleTable({ rows }: { rows: ScheduleRow[] }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-slate-300">
       <table className="w-full text-base">
+        <caption className="sr-only">Payment schedule</caption>
         <thead className="bg-slate-50 text-left text-sm uppercase tracking-wide text-slate-700">
           <tr>
             <th className="px-3 py-2">#</th>
