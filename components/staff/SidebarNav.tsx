@@ -53,8 +53,9 @@ export function SidebarNav({
   return (
     <nav className={compact ? "flex gap-1" : "flex-1 space-y-1 px-3"}>
       {NAV.filter((item) => showSettings || (item.href !== "/settings" && item.href !== "/audit")).map((item) => {
+        const currentPage = pathname === item.href;
         const active =
-          pathname === item.href ||
+          currentPage ||
           (item.href === "/borrowers" && pathname.startsWith("/borrowers/")) ||
           (item.href === "/loans" && pathname.startsWith("/loans/") && pathname !== "/loans/new") ||
           (item.href === "/collections" && pathname.startsWith("/collections/")) ||
@@ -65,7 +66,7 @@ export function SidebarNav({
           <Link
             key={item.href}
             href={item.href}
-            aria-current={active ? "page" : undefined}
+            aria-current={currentPage ? "page" : active ? "location" : undefined}
             className={
               compact
                 ? `rounded-md px-2 py-1.5 text-sm ${active ? "bg-emerald-800 text-white" : "text-emerald-100"}`
