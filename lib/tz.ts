@@ -6,8 +6,10 @@ export function todayInManila(): string {
 }
 
 export function formatLongDate(ymd: string): string {
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-PH", {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return "—";
+  const date = new Date(ymd + "T00:00:00Z");
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== ymd) return "—";
+  return date.toLocaleDateString("en-PH", {
     year: "numeric",
     month: "long",
     day: "numeric",
