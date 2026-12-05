@@ -46,6 +46,9 @@ export function StaffAccountsManager({ accounts }: { accounts: StaffAccount[] })
           </p>
         </div>
         <button
+          type="button"
+          aria-expanded={showAdd}
+          aria-controls="add-staff-account"
           onClick={() => setShowAdd((v) => !v)}
           className="rounded-md bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
         >
@@ -76,21 +79,23 @@ export function StaffAccountsManager({ accounts }: { accounts: StaffAccount[] })
         </div>
       )}
 
-      {showAdd && (
-        <AddAccountForm
-          pending={pending}
-          onSubmit={(input) =>
-            startTransition(async () => {
-              const res = await createStaffAccount(input);
-              if (res.ok) {
-                setRevealed({ email: input.email, password: res.value.password });
-                setShowAdd(false);
-              }
-              done(res, `Account created for ${input.email}.`);
-            })
-          }
-        />
-      )}
+      <div id="add-staff-account" hidden={!showAdd}>
+        {showAdd && (
+          <AddAccountForm
+            pending={pending}
+            onSubmit={(input) =>
+              startTransition(async () => {
+                const res = await createStaffAccount(input);
+                if (res.ok) {
+                  setRevealed({ email: input.email, password: res.value.password });
+                  setShowAdd(false);
+                }
+                done(res, `Account created for ${input.email}.`);
+              })
+            }
+          />
+        )}
+      </div>
 
       <table className="w-full text-base">
         <thead className="bg-slate-50 text-left text-sm uppercase tracking-wide text-slate-700">
