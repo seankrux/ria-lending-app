@@ -65,8 +65,9 @@ export function ChangePasswordForm({ email }: { email: string }) {
   return (
     <form onSubmit={submit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <div>
-        <label className={labelCls}>Current password</label>
+        <label htmlFor="staff-current-password" className={labelCls}>Current password</label>
         <input
+          id="staff-current-password"
           type="password"
           required
           autoComplete="current-password"
@@ -76,8 +77,9 @@ export function ChangePasswordForm({ email }: { email: string }) {
         />
       </div>
       <div>
-        <label className={labelCls}>New password</label>
+        <label htmlFor="staff-new-password" className={labelCls}>New password</label>
         <input
+          id="staff-new-password"
           type="password"
           required
           minLength={8}
@@ -89,8 +91,9 @@ export function ChangePasswordForm({ email }: { email: string }) {
         <p className="mt-1 text-sm text-slate-600">At least 8 characters. Use something only you know.</p>
       </div>
       <div>
-        <label className={labelCls}>Confirm new password</label>
+        <label htmlFor="staff-confirm-password" className={labelCls}>Confirm new password</label>
         <input
+          id="staff-confirm-password"
           type="password"
           required
           autoComplete="new-password"
